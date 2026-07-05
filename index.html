@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indices Lab — IGCSE Grade 8</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#F4F7FB;
+  --grid:#DCE7F3;
+  --ink:#16213E;
+  --ink-soft:#54628A;
+  --card:#FFFFFF;
+  --amber:#F2A93B;
+  --amber-soft:#FCE9C6;
+  --green:#2E9E6D;
+  --green-soft:#DFF3E8;
+  --red:#E0554F;
+  --red-soft:#FBE3E1;
+  --line:#E1E9F3;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 34px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/34px 100%,
+    var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  padding:0 0 60px 0;
+}
+
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 0;}
+
+/* header */
+header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;flex-wrap:wrap;margin-bottom:22px;
+}
+.title-block h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.1rem;font-weight:700;margin:0 0 2px;
+  letter-spacing:-0.02em;
+}
+.title-block .sub{
+  color:var(--ink-soft);font-size:0.95rem;font-weight:500;
+}
+.score-pill{
+  background:var(--card);border:2px solid var(--ink);
+  border-radius:14px;padding:10px 16px;text-align:center;
+  box-shadow:3px 3px 0 var(--ink);
+  min-width:140px;
+}
+.score-pill .num{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:600;}
+.score-pill .label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.bar-track{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--amber);width:0%;transition:width .4s ease;}
+
+/* hero: exponent expander */
+.hero{
+  background:var(--card);border:2px solid var(--ink);border-radius:18px;
+  padding:22px 24px;margin-bottom:26px;box-shadow:4px 4px 0 var(--ink);
+}
+.hero h2{
+  font-family:'Space Grotesk',sans-serif;font-size:1.15rem;margin:0 0 4px;
+}
+.hero p.desc{margin:0 0 16px;color:var(--ink-soft);font-size:0.92rem;}
+.expander-controls{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+}
+.expander-controls label{font-size:0.85rem;color:var(--ink-soft);font-weight:600;}
+.expander-controls input{
+  width:64px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:1rem;text-align:center;
+}
+.expander-controls .caret{font-size:1.4rem;color:var(--ink-soft);font-weight:700;}
+.expand-output{
+  background:var(--amber-soft);border:2px dashed var(--amber);border-radius:12px;
+  padding:16px;font-family:'IBM Plex Mono',monospace;font-size:1.05rem;
+  min-height:28px;line-height:1.6;word-break:break-word;
+}
+.expand-output .result{font-weight:700;color:var(--ink);}
+
+/* rules reference */
+.rules{
+  background:var(--card);border:2px solid var(--ink);border-radius:18px;
+  padding:22px 24px;margin-bottom:26px;
+}
+.rules h2{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;margin:0 0 14px;}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+@media (max-width:600px){.rules-grid{grid-template-columns:1fr;}}
+.rule-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:0.92rem;
+}
+.rule-row .law{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+.rule-row .name{color:var(--ink-soft);font-size:0.8rem;text-align:right;}
+
+/* section cards */
+.section{
+  background:var(--card);border:2px solid var(--ink);border-radius:18px;
+  padding:22px 24px;margin-bottom:22px;
+}
+.section-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:4px;flex-wrap:wrap;gap:6px;
+}
+.section-head h2{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin:0;}
+.section-head .tag{
+  font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;
+  color:var(--ink-soft);background:var(--line);padding:4px 10px;border-radius:20px;
+}
+.section-note{color:var(--ink-soft);font-size:0.88rem;margin:2px 0 16px;}
+
+.question{
+  border-top:1px solid var(--line);padding:16px 0;
+}
+.question:first-of-type{border-top:none;}
+.q-text{font-size:1.02rem;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;}
+.q-text .qn{color:var(--ink-soft);font-family:'Inter',sans-serif;font-weight:600;margin-right:6px;}
+.q-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.q-row input[type=text]{
+  flex:1;min-width:140px;max-width:220px;padding:9px 12px;
+  border:2px solid var(--ink);border-radius:8px;font-family:'IBM Plex Mono',monospace;
+  font-size:0.95rem;
+}
+.q-row input[type=text]:focus{outline:2px solid var(--amber);outline-offset:1px;}
+button{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:0.85rem;
+  padding:9px 14px;border-radius:8px;border:2px solid var(--ink);
+  background:var(--card);cursor:pointer;transition:transform .1s ease;
+}
+button:hover{transform:translateY(-1px);}
+button:active{transform:translateY(0);}
+button.primary{background:var(--ink);color:#fff;}
+button.ghost{background:transparent;}
+.feedback{
+  margin-top:10px;font-size:0.9rem;font-weight:600;padding:8px 12px;
+  border-radius:8px;display:none;
+}
+.feedback.correct{display:block;background:var(--green-soft);color:var(--green);}
+.feedback.wrong{display:block;background:var(--red-soft);color:var(--red);}
+.hint-box, .answer-box{
+  margin-top:10px;font-size:0.88rem;color:var(--ink-soft);
+  background:var(--bg);border-left:3px solid var(--amber);
+  padding:8px 12px;border-radius:0 8px 8px 0;display:none;
+}
+.hint-box.show, .answer-box.show{display:block;}
+
+footer{
+  max-width:880px;margin:10px auto 0;padding:0 20px;color:var(--ink-soft);
+  font-size:0.82rem;text-align:center;
+}
+
+.controls-top{display:flex;justify-content:flex-end;margin-bottom:6px;}
+.controls-top button{font-size:0.8rem;padding:6px 12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title-block">
+      <h1>Indices Lab</h1>
+      <div class="sub">IGCSE Grade 8 · Laws of Indices</div>
+    </div>
+    <div class="score-pill">
+      <div class="num" id="scoreNum">0 / 24</div>
+      <div class="label">correct</div>
+      <div class="bar-track"><div class="bar-fill" id="scoreBar"></div></div>
+    </div>
+  </header>
+
+  <div class="controls-top">
+    <button class="ghost" onclick="resetAll()">↺ Reset worksheet</button>
+  </div>
+
+  <!-- HERO: exponent expander -->
+  <div class="hero">
+    <h2>See what an index actually means</h2>
+    <p class="desc">An index (or exponent) just tells you how many times to multiply the base by itself. Try it:</p>
+    <div class="expander-controls">
+      <label>base</label>
+      <input type="text" id="expBase" value="2" maxlength="4">
+      <span class="caret">^</span>
+      <label>index</label>
+      <input type="text" id="expPow" value="4" maxlength="3">
+      <button class="primary" onclick="expand()">Expand it</button>
+    </div>
+    <div class="expand-output" id="expOut">2⁴ = 2 × 2 × 2 × 2 = <span class="result">16</span></div>
+  </div>
+
+  <!-- RULES REFERENCE -->
+  <div class="rules">
+    <h2>The rules you'll need</h2>
+    <div class="rules-grid">
+      <div class="rule-row"><span class="law">aᵗ × aᵘ = a⁽ᵗ⁺ᵘ⁾</span><span class="name">multiplying powers</span></div>
+      <div class="rule-row"><span class="law">aᵗ ÷ aᵘ = a⁽ᵗ⁻ᵘ⁾</span><span class="name">dividing powers</span></div>
+      <div class="rule-row"><span class="law">(aᵗ)ᵘ = a⁽ᵗˣᵘ⁾</span><span class="name">power of a power</span></div>
+      <div class="rule-row"><span class="law">a⁰ = 1</span><span class="name">zero index</span></div>
+      <div class="rule-row"><span class="law">a⁻ⁿ = 1 / aⁿ</span><span class="name">negative index</span></div>
+      <div class="rule-row"><span class="law">a^(1/n) = ⁿ√a</span><span class="name">fractional index</span></div>
+      <div class="rule-row"><span class="law">a^(m/n) = (ⁿ√a)ᵗ</span><span class="name">fractional index (general)</span></div>
+      <div class="rule-row"><span class="law">(ab)ⁿ = aⁿbⁿ</span><span class="name">power of a product</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section" id="sectionA">
+    <div class="section-head"><h2>A · Multiplying &amp; Dividing Powers</h2><span class="tag">core</span></div>
+    <p class="section-note">Use aᵗ × aᵘ = a⁽ᵗ⁺ᵘ⁾ and aᵗ ÷ aᵘ = a⁽ᵗ⁻ᵘ⁾. You can answer in index form or work it out fully — both are accepted.</p>
+    <div id="qContainerA"></div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section" id="sectionB">
+    <div class="section-head"><h2>B · Power of a Power &amp; Zero Index</h2><span class="tag">core</span></div>
+    <p class="section-note">Use (aᵗ)ᵘ = a⁽ᵗˣᵘ⁾ and remember a⁰ = 1 for any non-zero a.</p>
+    <div id="qContainerB"></div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section" id="sectionC">
+    <div class="section-head"><h2>C · Negative Indices</h2><span class="tag">core</span></div>
+    <p class="section-note">A negative index flips the base into a fraction: a⁻ⁿ = 1/aⁿ.</p>
+    <div id="qContainerC"></div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section" id="sectionD">
+    <div class="section-head"><h2>D · Fractional Indices</h2><span class="tag">challenge</span></div>
+    <p class="section-note">a^(1/n) means "the nth root of a." a^(m/n) means "take the nth root, then raise it to the power m."</p>
+    <div id="qContainerD"></div>
+  </div>
+
+</div>
+
+<footer>
+  Answers accept index form or evaluated form (e.g. "3^6" or "729"). Case and spacing don't matter.
+</footer>
+
+<script>
+// ---------- Exponent expander ----------
+function toSup(n){
+  const map = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  return String(n).split('').map(c=>map[c]!==undefined?map[c]:c).join('');
+}
+function expand(){
+  const base = document.getElementById('expBase').value.trim();
+  const pow = document.getElementById('expPow').value.trim();
+  const out = document.getElementById('expOut');
+  const n = parseInt(pow,10);
+  if(!base || isNaN(n)){
+    out.innerHTML = "Enter a whole number base and index to see the expansion.";
+    return;
+  }
+  const baseNum = parseFloat(base);
+  if(n < 0){
+    const posExpansion = Array(Math.abs(n)).fill(base).join(' × ');
+    let val = '';
+    if(!isNaN(baseNum)){
+      val = (1/Math.pow(baseNum, Math.abs(n)));
+      val = Number.isFinite(val) ? (Math.abs(val)<1 ? val.toFixed(6).replace(/0+$/,'').replace(/\.$/,'') : val) : '';
+    }
+    out.innerHTML = base+toSup(n)+" = 1 / ("+posExpansion+") "+(val!==''?"= <span class='result'>"+val+"</span>":"");
+    return;
+  }
+  if(n === 0){
+    out.innerHTML = base+toSup(0)+" = <span class='result'>1</span> (anything to the power 0 is 1)";
+    return;
+  }
+  if(n > 12){
+    out.innerHTML = "Try an index of 12 or under so the expansion stays readable!";
+    return;
+  }
+  const expansion = Array(n).fill(base).join(' × ');
+  let resultText = '';
+  if(!isNaN(baseNum)){
+    const val = Math.pow(baseNum, n);
+    if(Number.isFinite(val)) resultText = " = <span class='result'>"+val+"</span>";
+  }
+  out.innerHTML = base+toSup(n)+" = "+expansion+resultText;
+}
+
+// ---------- Answer normalizer ----------
+function norm(s){
+  if(s===undefined || s===null) return '';
+  return s.toString().toLowerCase()
+    .replace(/\s+/g,'')
+    .replace(/\*\*/g,'^')
+    .replace(/,/g,'.')
+    .replace(/^\+/,'');
+}
+
+// ---------- Question data ----------
+// each: id, text (HTML), answers (array of accepted normalized strings), hint, solution
+const sections = {
+  A: [
+    {id:'a1', text:"3² × 3⁴ =", answers:["3^6","729"], hint:"Add the indices: 2 + 4.", solution:"3² × 3⁴ = 3⁽²⁺⁴⁾ = 3⁶ = 729"},
+    {id:'a2', text:"5⁷ ÷ 5³ =", answers:["5^4","625"], hint:"Subtract the indices: 7 − 3.", solution:"5⁷ ÷ 5³ = 5⁽⁷⁻³⁾ = 5⁴ = 625"},
+    {id:'a3', text:"x³ × x⁵ =", answers:["x^8","x8"], hint:"Add the indices: 3 + 5.", solution:"x³ × x⁵ = x⁽³⁺⁵⁾ = x⁸"},
+    {id:'a4', text:"y⁹ ÷ y⁴ =", answers:["y^5","y5"], hint:"Subtract the indices: 9 − 4.", solution:"y⁹ ÷ y⁴ = y⁽⁹⁻⁴⁾ = y⁵"},
+    {id:'a5', text:"2³ × 2² × 2¹ =", answers:["2^6","64"], hint:"Add all three indices: 3 + 2 + 1.", solution:"2³ × 2² × 2¹ = 2⁽³⁺²⁺¹⁾ = 2⁶ = 64"},
+    {id:'a6', text:"a⁶ ÷ a⁶ =", answers:["a^0","1"], hint:"Subtract the indices: 6 − 6.", solution:"a⁶ ÷ a⁶ = a⁽⁶⁻⁶⁾ = a⁰ = 1"}
+  ],
+  B: [
+    {id:'b1', text:"(2³)² =", answers:["2^6","64"], hint:"Multiply the indices: 3 × 2.", solution:"(2³)² = 2⁽³ˣ²⁾ = 2⁶ = 64"},
+    {id:'b2', text:"(x⁴)³ =", answers:["x^12","x12"], hint:"Multiply the indices: 4 × 3.", solution:"(x⁴)³ = x⁽⁴ˣ³⁾ = x¹²"},
+    {id:'b3', text:"5⁰ =", answers:["1"], hint:"Any non-zero number to the power 0 is...", solution:"5⁰ = 1 by the zero-index rule."},
+    {id:'b4', text:"7⁰ × 7³ =", answers:["7^3","343"], hint:"7⁰ = 1, so this is just 7³.", solution:"7⁰ × 7³ = 1 × 7³ = 7³ = 343"},
+    {id:'b5', text:"(a²b³)² =", answers:["a^4b^6","a4b6","a^4*b^6"], hint:"Apply the power to each factor separately: a² and b³.", solution:"(a²b³)² = a⁽²ˣ²⁾b⁽³ˣ²⁾ = a⁴b⁶"},
+    {id:'b6', text:"((3²)³)⁰ =", answers:["1"], hint:"Whatever is inside, raising it to the power 0 gives...", solution:"Anything (except 0) raised to the power 0 equals 1."}
+  ],
+  C: [
+    {id:'c1', text:"2⁻³ =", answers:["1/8","0.125"], hint:"Flip it: 1 over 2³.", solution:"2⁻³ = 1/2³ = 1/8 = 0.125"},
+    {id:'c2', text:"5⁻² =", answers:["1/25","0.04"], hint:"Flip it: 1 over 5².", solution:"5⁻² = 1/5² = 1/25 = 0.04"},
+    {id:'c3', text:"x⁻⁴ =", answers:["1/x^4","1/x4"], hint:"Flip it: 1 over x⁴.", solution:"x⁻⁴ = 1/x⁴"},
+    {id:'c4', text:"(1/3)⁻² =", answers:["9"], hint:"Flip the fraction first, then square it.", solution:"(1/3)⁻² = (3/1)² = 3² = 9"},
+    {id:'c5', text:"4⁻¹ × 4³ =", answers:["4^2","16"], hint:"Add the indices: −1 + 3.", solution:"4⁻¹ × 4³ = 4⁽⁻¹⁺³⁾ = 4² = 16"},
+    {id:'c6', text:"Write 1/y⁵ using a negative index:", answers:["y^-5","y-5"], hint:"1/aⁿ = a to the power...", solution:"1/y⁵ = y⁻⁵"}
+  ],
+  D: [
+    {id:'d1', text:"9^(1/2) =", answers:["3"], hint:"This means √9.", solution:"9^(1/2) = √9 = 3"},
+    {id:'d2', text:"8^(1/3) =", answers:["2"], hint:"This means the cube root of 8.", solution:"8^(1/3) = ³√8 = 2, since 2³ = 8"},
+    {id:'d3', text:"16^(3/4) =", answers:["8"], hint:"First find the 4th root of 16, then cube your answer.", solution:"16^(1/4) = 2 (since 2⁴=16), then 2³ = 8"},
+    {id:'d4', text:"25^(1/2) × 25^(1/2) =", answers:["25"], hint:"Add the indices first: 1/2 + 1/2.", solution:"25^(1/2)×25^(1/2) = 25^(1) = 25"},
+    {id:'d5', text:"4^(3/2) =", answers:["8"], hint:"First find the square root of 4, then cube your answer.", solution:"4^(1/2) = 2, then 2³ = 8"},
+    {id:'d6', text:"27^(2/3) =", answers:["9"], hint:"First find the cube root of 27, then square your answer.", solution:"27^(1/3) = 3, then 3² = 9"}
+  ]
+};
+
+const solved = new Set();
+const TOTAL = 24;
+
+function buildSection(key){
+  const container = document.getElementById('qContainer'+key);
+  sections[key].forEach((q, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.innerHTML = `
+      <div class="q-text"><span class="qn">${key}${idx+1}.</span>${q.text}</div>
+      <div class="q-row">
+        <input type="text" id="input-${q.id}" placeholder="your answer">
+        <button class="primary" onclick="checkAnswer('${q.id}','${key}')">Check</button>
+        <button class="ghost" onclick="toggleHint('${q.id}')">Hint</button>
+        <button class="ghost" onclick="toggleAnswer('${q.id}')">Show answer</button>
+      </div>
+      <div class="feedback" id="fb-${q.id}"></div>
+      <div class="hint-box" id="hint-${q.id}">💡 ${q.hint}</div>
+      <div class="answer-box" id="ans-${q.id}">✅ ${q.solution}</div>
+    `;
+    container.appendChild(div);
+    document.getElementById('input-'+q.id).addEventListener('keydown', function(e){
+      if(e.key === 'Enter') checkAnswer(q.id, key);
+    });
+  });
+}
+
+function findQuestion(id){
+  for(const key in sections){
+    const found = sections[key].find(q=>q.id===id);
+    if(found) return found;
+  }
+}
+
+function checkAnswer(id, key){
+  const q = findQuestion(id);
+  const input = document.getElementById('input-'+id).value;
+  const userVal = norm(input);
+  const accepted = q.answers.map(norm);
+  const fb = document.getElementById('fb-'+id);
+  if(userVal === ''){
+    fb.className = 'feedback wrong';
+    fb.textContent = 'Type an answer first.';
+    return;
+  }
+  if(accepted.includes(userVal)){
+    fb.className = 'feedback correct';
+    fb.textContent = '✔ Correct — nice work!';
+    if(!solved.has(id)){
+      solved.add(id);
+      updateScore();
+    }
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = '✘ Not quite — try the hint, or check the rule above.';
+  }
+}
+
+function toggleHint(id){
+  document.getElementById('hint-'+id).classList.toggle('show');
+}
+function toggleAnswer(id){
+  document.getElementById('ans-'+id).classList.toggle('show');
+}
+
+function updateScore(){
+  document.getElementById('scoreNum').textContent = solved.size + ' / ' + TOTAL;
+  document.getElementById('scoreBar').style.width = (solved.size/TOTAL*100)+'%';
+}
+
+function resetAll(){
+  if(!confirm('Reset all answers and your score?')) return;
+  solved.clear();
+  updateScore();
+  document.querySelectorAll('input[type=text]').forEach(i=>{ if(i.id.startsWith('input-')) i.value=''; });
+  document.querySelectorAll('.feedback').forEach(f=>{f.className='feedback';f.textContent='';});
+  document.querySelectorAll('.hint-box, .answer-box').forEach(b=>b.classList.remove('show'));
+}
+
+buildSection('A');
+buildSection('B');
+buildSection('C');
+buildSection('D');
+</script>
+</body>
+</html>
